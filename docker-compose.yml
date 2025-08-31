@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  gotprint-ai:
+    build: .
+    container_name: gotprint-ai-assistant
+    environment:
+      # LLM API Keys (set these in your .env file)
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      
+      # Optional configuration
+      - DEFAULT_LLM_PROVIDER=${DEFAULT_LLM_PROVIDER:-openai}
+      - DEFAULT_TEMPERATURE=${DEFAULT_TEMPERATURE:-0.7}
+      - VERBOSE=${VERBOSE:-true}
+      - CREWAI_TELEMETRY_OPT_OUT=true
+      
+      # Python settings
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    
+    volumes:
+      # Mount generated images directory to persist generated images
+      - ./generated_images:/app/generated_images
+      
+      # Mount logs directory if you want to persist logs
+      - ./logs:/app/logs
+    
+    ports:
+      # Expose port for potential web interface
+      - "8000:8000"
+    
+    # Interactive mode for CLI application
+    stdin_open: true
+    tty: true
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  default:
+    name: gotprint-network

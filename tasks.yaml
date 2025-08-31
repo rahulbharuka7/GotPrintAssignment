@@ -1,0 +1,120 @@
+# Task Configuration for GotPrint Multi-Agent AI Workflow
+
+analyze_user_requirements:
+  description: >
+    Analyze the user's request: "{user_input}"
+    
+    Your analysis should include:
+    1. **Business Context**: What type of business/organization is this for?
+    2. **Marketing Objective**: What is the primary goal (awareness, promotion, sales, etc.)?
+    3. **Target Audience**: Who is the intended audience (demographics, psychographics)?
+    4. **Tone & Voice**: What tone would be most effective (professional, friendly, urgent, etc.)?
+    5. **Key Messages**: What are the core messages that need to be communicated?
+    6. **Unique Value Proposition**: What makes this business/offer special?
+    7. **Call-to-Action Intent**: What action should the audience take?
+    8. **Print Material Type**: What type of print material would be most effective?
+    9. **Cultural Considerations**: Any specific cultural or regional considerations?
+    10. **Competitive Context**: How should this stand out in the market?
+    
+    Provide a comprehensive strategy brief that will guide the copywriter and design consultant.
+  expected_output: >
+    A detailed strategic analysis document containing:
+    - Executive summary of the project
+    - Target audience profile with specific demographics and psychographics
+    - Recommended tone and messaging strategy
+    - Key value propositions to highlight
+    - Suggested print material format and size recommendations
+    - Cultural and market context considerations
+    - Success metrics and objectives
+  agent: content_strategist
+  context: []
+
+create_marketing_copy:
+  description: >
+    Based on the strategic analysis, create compelling marketing copy for the print material.
+    
+    Generate the following components:
+    1. **Headline/Title**: A powerful, attention-grabbing headline (10-15 words max)
+    2. **Body Copy**: Engaging description that highlights benefits and value (50-75 words)
+    3. **Call-to-Action**: A compelling CTA that drives immediate action (5-8 words)
+    4. **Secondary Elements**: 
+       - Tagline or slogan if applicable
+       - Key benefit bullets (3-5 points)
+       - Contact information placement suggestions
+    
+    Ensure the copy:
+    - Aligns with the identified target audience and tone
+    - Creates emotional connection and urgency
+    - Addresses potential objections
+    - Follows proven copywriting principles (AIDA, PAS, etc.)
+    - Is optimized for the print format
+    - Includes cultural sensitivity where applicable
+  expected_output: >
+    Complete marketing copy package including:
+    - Primary headline with 2-3 alternative options
+    - Polished body copy (50-75 words) with persuasive messaging
+    - Powerful call-to-action with variations
+    - Supporting elements (taglines, benefit bullets)
+    - Copy rationale explaining strategic choices
+    - Tone and voice guidelines for consistency
+  agent: copywriter
+  context: [analyze_user_requirements]
+
+develop_design_recommendations:
+  description: >
+    Create comprehensive design recommendations for the print material based on the 
+    strategic analysis and marketing copy.
+    
+    Provide detailed guidance on:
+    1. **Layout Structure**: Grid system, visual hierarchy, content organization
+    2. **Color Palette**: Primary and secondary colors with hex codes and print specifications
+    3. **Typography**: Font families, sizes, weights for headlines, body, and CTA
+    4. **Visual Elements**: Suggested imagery style, graphics, icons, or illustrations
+    5. **Print Specifications**: Size recommendations, orientation, paper type suggestions
+    6. **Brand Alignment**: How design supports brand identity and message
+    7. **Readability**: Ensuring optimal readability for target audience
+    8. **Print Production**: Technical considerations for professional printing
+    
+    Consider the marketing copy length and content when making recommendations.
+    Ensure all suggestions are practical and production-ready.
+  expected_output: >
+    Comprehensive design brief containing:
+    - Layout mockup description with detailed specifications
+    - Complete color palette with hex codes and CMYK values
+    - Typography system with specific font recommendations
+    - Visual style guide and imagery direction
+    - Print production specifications and requirements
+    - Brand alignment and design rationale
+    - Technical guidelines for implementation
+    - Alternative design options for different budgets
+  agent: design_consultant
+  context: [analyze_user_requirements, create_marketing_copy]
+
+create_image_generation_prompts:
+  description: >
+    Based on the strategic analysis, marketing copy, and design recommendations,
+    generate actual images using the AI Image Generator tool to produce professional
+    visual assets for the print material.
+    
+    Generate images for:
+    1. **Hero Image/Main Visual**: Primary image that supports the marketing message
+    2. **Supporting Graphics**: Icons, illustrations, or decorative elements (if needed)
+    3. **Product/Service Imagery**: Specific to the business offering if applicable
+    
+    For each image, use the AI Image Generator tool with:
+    - Detailed prompt based on the design recommendations
+    - Professional style for marketing materials
+    - Appropriate size (1024x1024 for square, 1792x1024 for landscape)
+    - High quality settings for print use
+    
+    IMPORTANT: Use the AI Image Generator tool to create actual images, not just prompts.
+    Call the tool for each image you want to generate.
+  expected_output: >
+    Professional image generation package including:
+    - 2-3 actual generated images saved to the generated_images folder
+    - Image metadata and generation details
+    - Usage recommendations for each image
+    - Technical specifications and file paths
+    - Brand alignment confirmation for each visual element
+  agent: image_prompt_engineer
+  context: [analyze_user_requirements, create_marketing_copy, develop_design_recommendations]

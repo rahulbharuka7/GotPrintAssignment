@@ -1,0 +1,45 @@
+# Docker Compose Override for Development
+# This file is automatically loaded by docker-compose when it exists
+# Use this to add development-specific configurations
+
+version: '3.8'
+
+services:
+  gotprint-ai:
+    # Override for development
+    volumes:
+      # Mount source code for live development
+      - .:/app
+      
+      # Mount generated images directory
+      - ./generated_images:/app/generated_images
+      
+      # Mount logs directory
+      - ./logs:/app/logs
+    
+    # Development restart policy
+    restart: "no"
+    
+    # Development command
+    command: ["python", "main.py"]
+    
+    # Development environment variables
+    environment:
+      - PYTHONPATH=/app
+      - VERBOSE=true
+      - CREWAI_TELEMETRY_OPT_OUT=true
+
+  # Optional: Add a database service for future development
+  # postgres:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_DB: gotprint
+  #     POSTGRES_USER: gotprint
+  #     POSTGRES_PASSWORD: gotprint123
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+# volumes:
+#   postgres_data:

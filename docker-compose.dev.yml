@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  gotprint-ai-dev:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: gotprint-ai-assistant-dev
+    environment:
+      # LLM API Keys (set these in your .env file)
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      
+      # Development configuration
+      - DEFAULT_LLM_PROVIDER=${DEFAULT_LLM_PROVIDER:-openai}
+      - DEFAULT_TEMPERATURE=${DEFAULT_TEMPERATURE:-0.7}
+      - VERBOSE=${VERBOSE:-true}
+      - CREWAI_TELEMETRY_OPT_OUT=true
+      
+      # Python settings for development
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONPATH=/app
+    
+    volumes:
+      # Mount source code for live development
+      - .:/app
+      
+      # Mount generated images directory
+      - ./generated_images:/app/generated_images
+      
+      # Mount logs directory
+      - ./logs:/app/logs
+    
+    ports:
+      # Expose port for potential web interface
+      - "8000:8000"
+      
+      # Expose port for debugging
+      - "5678:5678"
+    
+    # Interactive mode for CLI application
+    stdin_open: true
+    tty: true
+    
+    # Development restart policy
+    restart: "no"
+    
+    # Development command (can be overridden)
+    command: ["python", "main.py"]
+    
+    # Development health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 60s
+      timeout: 10s
+      retries: 2
+      start_period: 30s
+
+networks:
+  default:
+    name: gotprint-network-dev
